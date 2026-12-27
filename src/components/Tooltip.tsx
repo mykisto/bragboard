@@ -17,7 +17,7 @@ import { createPortal } from 'react-dom';
 
 const SHOW_DELAY = 200;
 const HIDE_BRIDGE = 100;
-const GAP = 8;
+const GAP = 6; /* --spacing-1, the DS tooltip's anchor margin */
 
 interface Props {
   content: ReactNode;

@@ -61,10 +61,13 @@
   --bg-placeholder: #00000012;
   --drop-line: var(--accent-9);
 
-  /* Warm interactive wash for icon buttons - a translucent gray-brown that lets
-   * the cream header show through, instead of an opaque cool gray sitting on top. */
-  --control-hover: #877f7a24;
-  --control-active: #877f7a3d;
+  /* Warm interactive wash for icon buttons - a translucent burnt-sienna that lets
+   * the cream header show through. Tinted toward the accent (#bf6a30, between the
+   * brand gray-brown and the terracotta accent) so hover reads warm, not the cool
+   * gray-brown it used before. Same idea Matcha's overlay tokens intend, except
+   * Pumpkin never re-tinted them off Matcha's olive - so this is done by hand. */
+  --control-hover: #c08a5c1a;
+  --control-active: #c08a5c2e;
 
   /* Life-changing card: filled with Pumpkin's accent (--color-accent /
    * on-accent). White on #e86a26 is ~3.4:1 - a deliberate look-over-AA choice
@@ -180,9 +183,10 @@
   --text-secondary: var(--gray-11);
   --text-placeholder: var(--gray-11); /* clears 4.5:1 on the dark card surface */
 
-  /* Warm off-white wash in dark, same idea as light: translucent, not opaque. */
-  --control-hover: #f0edec1a;
-  --control-active: #f0edec2e;
+  /* Warm wash in dark, same idea as light: translucent and tinted toward the
+   * accent's light end (#ffb080) rather than the neutral off-white it used before. */
+  --control-hover: #ffceb01a;
+  --control-active: #ffceb02e;
 
   /* Life-changing in dark: same terracotta fill + white bold text as light, so
    * the card reads identically in both themes (white on #e86a26 = ~3.4:1, held

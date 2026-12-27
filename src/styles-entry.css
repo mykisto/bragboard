@@ -1,0 +1,17 @@
+/* Cascade-layer order for consuming the Astryx DS.
+ *
+ * Everything unlayered beats every @layer, and astryx.css ships its atomic
+ * classes inside `@layer astryx-base`. BragBoard's own reset (index.css) has an
+ * aggressive `button { background:none; padding:0; font:inherit }` rule that, left
+ * unlayered, clobbers the DS components' bg/padding/weight. So we pin the order:
+ *
+ *   app-reset  <  astryx-base  <  (app, unlayered)
+ *
+ * The reset drops below the DS, so DS controls render correctly; BragBoard's own
+ * component CSS (app.css, still unlayered via App.tsx) stays on top where it needs
+ * to win for the app-specific pieces (card, composer, board). The `@layer` name
+ * order MUST be declared before the imports, hence this file loads first. */
+@layer app-reset, astryx-base;
+
+@import '@astryxdesign/core/astryx.css';
+@import './index.css' layer(app-reset);

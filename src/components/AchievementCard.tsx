@@ -1,8 +1,6 @@
 import { memo, useEffect, useRef } from 'react';
 import { useDraggable } from '@dnd-kit/core';
-import { DotsSix } from '@phosphor-icons/react';
 import type { AchievementCard as CardData } from '../types';
-import { Tooltip } from './Tooltip';
 
 interface Props {
   card: CardData;
@@ -83,7 +81,6 @@ export const AchievementCard = memo(function AchievementCard({
   const life = card.lifeChanging;
 
   return (
-    <Tooltip content="Click to edit · drag to reorder" delay={500}>
     <div
       ref={setDragRef}
       className={[
@@ -116,9 +113,12 @@ export const AchievementCard = memo(function AchievementCard({
         className={['card', life && 'card--life'].filter(Boolean).join(' ')}
         style={{ minHeight: width * 0.3, maxHeight: width * 1.5 }}
       >
-        {/* Desktop hover affordance that the whole card is draggable to reorder. */}
+        {/* Desktop hover affordance that the whole card is draggable to reorder:
+            6 dots (3 per row), built from spans so each dot is exactly 3px. */}
         <span className="card-drag-handle" aria-hidden>
-          <DotsSix size={20} />
+          {Array.from({ length: 6 }, (_, i) => (
+            <span key={i} />
+          ))}
         </span>
         {card.image && card.layout === 'split' ? (
           <div className="card-split">
@@ -135,6 +135,5 @@ export const AchievementCard = memo(function AchievementCard({
         )}
       </article>
     </div>
-    </Tooltip>
   );
 });
