@@ -26,6 +26,9 @@ dist-ssr
 # impeccable local state
 .impeccable/
 
-# Claude Code local tooling
-.claude/
+# Claude Code local tooling, except the shared verify skill
+.claude/*
+!.claude/skills/
+.claude/skills/*
+!.claude/skills/verify/
 .vercel

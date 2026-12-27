@@ -141,3 +141,11 @@ Strategic and visual context for design work live at the project root - read bot
 - Regular dashes (-), never em dashes.
 - No filler phrases ("honestly", "to be fair").
 - The owner is a Senior Product Designer — treat design decisions as peer discussion, not tutorials.
+
+## Working in the cloud
+
+- A cloud machine starts from a fresh clone: run `npm ci` first. Before calling work done, use the `/verify` skill (`npm run build`, `npm run lint`, then the running app).
+- Deliver a branch and a draft pull request. Never merge a pull request or push to `main` unless the owner asks for it.
+- If access, a file or a decision is missing, say exactly what and stop at that step. Don't guess or stub it.
+- Reply to the owner in Ukrainian, short, outcome first. No em or en dashes anywhere: chat, code, commits, pull requests.
+- Prefer the simplest change that works, reuse what the code already has, and leave adjacent code alone.
